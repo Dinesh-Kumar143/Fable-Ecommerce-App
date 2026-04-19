@@ -1,5 +1,5 @@
-import type { CartItem } from '../../types';
-import CartItemComponent from './CartItem';
+import type { CartItem } from "../../types";
+import CartItemComponent from "./CartItem";
 
 interface OrderSummaryProps {
   items: CartItem[];
@@ -7,7 +7,11 @@ interface OrderSummaryProps {
   onRemove: (id: string) => void;
 }
 
-export default function OrderSummary({ items, onQtyChange, onRemove }: OrderSummaryProps) {
+export default function OrderSummary({
+  items,
+  onQtyChange,
+  onRemove,
+}: OrderSummaryProps) {
   const subtotal = items.reduce((sum, i) => sum + i.price * i.qty, 0);
   const shipping = 25;
   const tax = parseFloat((subtotal * 0.08).toFixed(2));
@@ -26,26 +30,41 @@ export default function OrderSummary({ items, onQtyChange, onRemove }: OrderSumm
 
       <div className="space-y-4">
         {items.map((item) => (
-          <CartItemComponent key={item._id} item={item} onQtyChange={onQtyChange} onRemove={onRemove} />
+          <CartItemComponent
+            key={item._id}
+            item={item}
+            onQtyChange={onQtyChange}
+            onRemove={onRemove}
+          />
         ))}
       </div>
 
       <div className="pt-8 border-t-4 border-surface-container-high space-y-4">
         <div className="flex justify-between items-center text-on-surface-variant">
           <span className="font-medium">Subtotal</span>
-          <span className="font-headline font-bold text-primary">${subtotal.toFixed(2)}</span>
+          <span className="font-headline font-bold text-primary">
+            ${subtotal.toFixed(2)}
+          </span>
         </div>
         <div className="flex justify-between items-center text-on-surface-variant">
           <span className="font-medium">Shipping (Curated Express)</span>
-          <span className="font-headline font-bold text-primary">${shipping.toFixed(2)}</span>
+          <span className="font-headline font-bold text-primary">
+            ${shipping.toFixed(2)}
+          </span>
         </div>
         <div className="flex justify-between items-center text-on-surface-variant">
           <span className="font-medium">Estimated Taxes</span>
-          <span className="font-headline font-bold text-primary">${tax.toFixed(2)}</span>
+          <span className="font-headline font-bold text-primary">
+            ${tax.toFixed(2)}
+          </span>
         </div>
         <div className="flex justify-between items-center pt-4 text-2xl">
-          <span className="font-headline font-black tracking-tighter">TOTAL</span>
-          <span className="font-headline font-black tracking-tighter">${total.toFixed(2)}</span>
+          <span className="font-headline font-black tracking-tighter">
+            TOTAL
+          </span>
+          <span className="font-headline font-black tracking-tighter">
+            ${total.toFixed(2)}
+          </span>
         </div>
       </div>
     </section>
