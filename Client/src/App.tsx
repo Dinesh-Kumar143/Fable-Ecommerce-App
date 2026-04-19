@@ -3,7 +3,6 @@ import { AuthProvider } from './context/AuthContext';
 import { CartProvider } from './context/CartContext';
 import Header from './components/Header';
 import Footer from './components/Footer';
-import FloatingTray from './components/FloatingTray';
 import CollectionsPage from './pages/CollectionsPage';
 import CheckoutPage from './pages/CheckoutPage';
 import DashboardPage from './pages/DashboardPage';
@@ -24,7 +23,6 @@ function AppLayout() {
         </Routes>
       </div>
       <Footer />
-      <FloatingTray />
     </div>
   );
 }
