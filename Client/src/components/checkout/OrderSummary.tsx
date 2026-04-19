@@ -3,8 +3,8 @@ import CartItemComponent from './CartItem';
 
 interface OrderSummaryProps {
   items: CartItem[];
-  onQtyChange: (id: number, qty: number) => void;
-  onRemove: (id: number) => void;
+  onQtyChange: (id: string, qty: number) => void;
+  onRemove: (id: string) => void;
 }
 
 export default function OrderSummary({ items, onQtyChange, onRemove }: OrderSummaryProps) {
@@ -26,7 +26,7 @@ export default function OrderSummary({ items, onQtyChange, onRemove }: OrderSumm
 
       <div className="space-y-4">
         {items.map((item) => (
-          <CartItemComponent key={item.id} item={item} onQtyChange={onQtyChange} onRemove={onRemove} />
+          <CartItemComponent key={item._id} item={item} onQtyChange={onQtyChange} onRemove={onRemove} />
         ))}
       </div>
 
