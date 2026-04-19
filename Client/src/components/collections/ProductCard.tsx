@@ -1,4 +1,4 @@
-import { Heart, Eye } from 'lucide-react';
+import { Heart } from 'lucide-react';
 import { motion } from 'motion/react';
 import type { Product } from '../../types';
 
