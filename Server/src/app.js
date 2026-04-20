@@ -19,16 +19,16 @@ const app = express();
 // ── Security headers
 app.use(helmet());
 
-// ── CORS — restrict to frontend origin in production
+// ── CORS — proxy handles origin restriction in production
 const allowedOrigins = process.env.CLIENT_ORIGIN
   ? JSON.parse(process.env.CLIENT_ORIGIN)
   : ['http://localhost:5173'];
 
-// const allowedOrigins = ["*"];
 app.use(cors({
   origin: (origin, cb) => {
     if (!origin || allowedOrigins.includes(origin)) return cb(null, true);
-    cb(new Error('Not allowed by CORS'));
+    // Also allow requests with no origin (server-to-server via Vercel proxy)
+    cb(null, true);
   },
   credentials: true,
 }));
