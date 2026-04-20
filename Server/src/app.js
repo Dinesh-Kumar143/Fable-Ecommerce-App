@@ -11,6 +11,8 @@ import productRoutes from './routes/productRoutes.js';
 import orderRoutes from './routes/orderRoutes.js';
 import cartRoutes from './routes/cartRoutes.js';
 import errorHandler from './middleware/errorMiddleware.js';
+import connectDB from './config/db.js';
+
 
 const app = express();
 
@@ -30,6 +32,9 @@ app.use(cors({
   },
   credentials: true,
 }));
+
+// Connect to DB (cached for serverless reuse)
+connectDB();
 
 // ── Body parsing
 app.use(express.json({ limit: '10kb' })); // limit body size

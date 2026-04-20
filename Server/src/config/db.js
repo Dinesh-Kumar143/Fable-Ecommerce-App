@@ -1,9 +1,14 @@
 import mongoose from 'mongoose';
 import User from '../models/User.js';
 
+let isConnected = false;
+
 const connectDB = async () => {
+  if (isConnected) return;
+
   try {
     await mongoose.connect(process.env.MONGO_URI);
+    isConnected = true;
     console.log('MongoDB connected');
 
     const adminEmail = process.env.ADMIN_EMAIL;
